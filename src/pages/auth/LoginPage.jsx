@@ -39,7 +39,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
+    <div className="auth-page relative isolate mx-auto max-w-md px-4 py-12 sm:py-16">
       <h1 className="text-2xl font-bold">Log in to Banko</h1>
       <form onSubmit={submit} noValidate className="card mt-6 space-y-4 p-6">
         <Alert tone="info">On your first login, the backend may take a little longer to start. Please wait while it loads.</Alert>

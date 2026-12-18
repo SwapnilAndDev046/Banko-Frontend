@@ -39,6 +39,39 @@
   animation: login-progress 1.5s ease-in-out infinite;
 }
 
+@keyframes auth-pig-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+@keyframes auth-coin-spin {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleX(1); }
+  50% { transform: translateY(-10px) rotate(180deg) scaleX(0.35); }
+}
+
+.auth-page::before,
+.auth-page::after {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  opacity: 0.55;
+}
+
+.auth-page::before {
+  content: '🐷';
+  top: 22%;
+  left: clamp(1.5rem, 12vw, 10rem);
+  animation: auth-pig-float 4s ease-in-out infinite;
+}
+
+.auth-page::after {
+  content: '🪙';
+  right: clamp(1.5rem, 12vw, 10rem);
+  bottom: 20%;
+  animation: auth-coin-spin 3s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

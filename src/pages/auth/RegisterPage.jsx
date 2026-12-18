@@ -43,9 +43,21 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
+    <div className="auth-page relative isolate mx-auto max-w-md px-4 py-12 sm:py-16">
       <h1 className="text-2xl font-bold">Create your Banko account</h1>
       <form onSubmit={submit} noValidate className="card mt-6 space-y-4 p-6">
+        {busy && (
+          <div role="status" aria-live="polite" className="space-y-2">
+            <p className="muted text-sm">Waiting for the backend to respond…</p>
+            <div
+              role="progressbar"
+              aria-label="Registration request progress"
+              className="h-1.5 overflow-hidden rounded-full bg-indigo-100 dark:bg-slate-800"
+            >
+              <div className="login-progress-indicator h-full w-1/3 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+            </div>
+          </div>
+        )}
         <FormField label="Full name" id="reg-name" autoComplete="name" value={form.name} onChange={set('name')} error={errors.name} disabled={busy} />
         <FormField label="Email" id="reg-email" type="email" autoComplete="email" value={form.email} onChange={set('email')} error={errors.email} disabled={busy} />
         <FormField label="Phone number" id="reg-phone" type="tel" autoComplete="tel" value={form.phoneNumber} onChange={set('phoneNumber')} error={errors.phoneNumber} disabled={busy} />
