@@ -29,22 +29,31 @@ export default function AccountSummary({ account }) {
   }
 
   return (
-    <section aria-label="Selected account" className="card p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="muted text-sm">Account <span className="font-semibold tabular-nums text-slate-900 dark:text-white">{account.accountNumber}</span></p>
-        <StatusBadge label={account.status} />
+    <section aria-label="Selected account" className="card overflow-hidden">
+      <div className="bg-gradient-to-br from-indigo-700 to-indigo-950 px-5 py-6 text-white sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-100/75">Account</p>
+            <p className="mt-1 font-semibold tabular-nums">{account.accountNumber}</p>
+          </div>
+          <StatusBadge label={account.status} />
+        </div>
+        <p className="mt-7 text-sm text-indigo-100/75">Available balance</p>
+        <p className="mt-1 text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">{formatCurrency(account.balance)}</p>
       </div>
-      <p className="muted mt-4 text-sm">Available balance</p>
-      <p className="text-4xl font-extrabold tracking-tight tabular-nums">{formatCurrency(account.balance)}</p>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="muted text-xs">Branch ID {account.branchId ?? '—'}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-7">
+        <p className="muted text-xs">Branch ID <span className="font-semibold text-slate-700 dark:text-slate-200">{account.branchId ?? '—'}</span></p>
         <Button variant="secondary" onClick={checkBalance} loading={checking}>
           {!checking && <RefreshCw className="h-4 w-4" aria-hidden="true" />}
           Refresh balance
         </Button>
       </div>
-      {balanceMessage && <div className="mt-3"><Alert tone="success">{balanceMessage}</Alert></div>}
-      {error && <div className="mt-3"><Alert tone="error">{error}</Alert></div>}
+      {(balanceMessage || error) && (
+        <div className="space-y-3 px-5 pb-5 sm:px-7">
+          {balanceMessage && <Alert tone="success">{balanceMessage}</Alert>}
+          {error && <Alert tone="error">{error}</Alert>}
+        </div>
+      )}
     </section>
   );
 }

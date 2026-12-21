@@ -6,6 +6,7 @@ import Button from '../../components/ui/Button';
 import FormField from '../../components/ui/FormField';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import { Alert, ErrorState, LoadingState } from '../../components/ui/States';
+import PageHeader from '../../components/ui/PageHeader';
 
 const PAGE_SIZE = 10;
 const BASE_COLUMNS = [
@@ -57,7 +58,7 @@ export default function CustomersPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Customers</h1>
+      <PageHeader eyebrow="Management" title="Customers" description="Browse customer contact details and manage customer records." />
       {!result.loading && data && pageRows.length > 0 && !supportsIds && <Alert tone="info">Customer deletion will be available when the backend includes each customer's database <code>id</code> in <code>CustomerDto</code>. No IDs are fabricated.</Alert>}
       {notice && <Alert tone={notice.ok ? 'success' : 'error'}>{notice.message}</Alert>}
       <section className="card">

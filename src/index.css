@@ -3,31 +3,32 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
   body {
     @apply bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
   }
+
   :focus-visible {
     @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
+  }
+
+  ::selection {
+    @apply bg-indigo-200 text-indigo-950 dark:bg-indigo-500/40 dark:text-white;
   }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
-  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500; }
+  .card { @apply rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600; }
   .input[aria-invalid='true'] { @apply border-red-500 dark:border-red-400; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
-  .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400; }
-  .btn-secondary { @apply border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800; }
-  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-400; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-indigo-700 text-white shadow-sm shadow-indigo-950/10 hover:bg-indigo-800 active:bg-indigo-900 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:active:bg-indigo-300; }
+  .btn-secondary { @apply border border-slate-300 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-slate-800; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700 active:bg-red-800 dark:bg-red-500 dark:hover:bg-red-400; }
   .muted { @apply text-slate-600 dark:text-slate-400; }
-}
-
-/* Ledger-paper rule lines: the one decorative element, used behind the hero. */
-.ledger {
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(15 23 42 / 0.06) 31px, rgb(15 23 42 / 0.06) 32px);
-}
-.dark .ledger {
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgb(148 163 184 / 0.1) 31px, rgb(148 163 184 / 0.1) 32px);
 }
 
 @keyframes login-progress {
@@ -37,39 +38,6 @@
 
 .login-progress-indicator {
   animation: login-progress 1.5s ease-in-out infinite;
-}
-
-@keyframes auth-pig-float {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-14px) rotate(8deg); }
-}
-
-@keyframes auth-coin-spin {
-  0%, 100% { transform: translateY(0) rotate(0deg) scaleX(1); }
-  50% { transform: translateY(-10px) rotate(180deg) scaleX(0.35); }
-}
-
-.auth-page::before,
-.auth-page::after {
-  position: fixed;
-  z-index: -1;
-  pointer-events: none;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  opacity: 0.55;
-}
-
-.auth-page::before {
-  content: '🐷';
-  top: 22%;
-  left: clamp(1.5rem, 12vw, 10rem);
-  animation: auth-pig-float 4s ease-in-out infinite;
-}
-
-.auth-page::after {
-  content: '🪙';
-  right: clamp(1.5rem, 12vw, 10rem);
-  bottom: 20%;
-  animation: auth-coin-spin 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

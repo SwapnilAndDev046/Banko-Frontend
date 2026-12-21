@@ -7,6 +7,7 @@ import Button from '../../components/ui/Button';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import { Alert, ErrorState, LoadingState } from '../../components/ui/States';
 import { formatCurrency } from '../../utils/formatCurrency';
+import PageHeader from '../../components/ui/PageHeader';
 
 const BASE_COLUMNS = [
   { key: 'accountNumber', header: 'Account number' },
@@ -89,7 +90,7 @@ export default function AccountsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Accounts</h1>
+      <PageHeader eyebrow="Management" title="Accounts" description="Review account balances and status, and manage account access." />
       {!result.loading && result.data && accounts.length > 0 && !supportsIds && <Alert tone="info">Account status changes and deletion become available when the backend includes the database <code>id</code> in <code>AccountDto</code>. The current list response does not contain that ID.</Alert>}
       <Alert tone="info">Admins can change account status only. Customer balances and transaction history cannot be edited here.</Alert>
       {notice && <Alert tone={notice.ok ? 'success' : 'error'}>{notice.message}</Alert>}

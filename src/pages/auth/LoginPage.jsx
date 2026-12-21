@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Button from '../../components/ui/Button';
 import FormField from '../../components/ui/FormField';
 import { Alert } from '../../components/ui/States';
+import AuthLayout from '../../components/layout/AuthLayout';
 
 export default function LoginPage() {
   const { status, login, notice } = useAuth();
@@ -39,12 +41,19 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="auth-page relative isolate mx-auto max-w-md px-4 py-12 sm:py-16">
-      <h1 className="text-2xl font-bold">Log in to Banko</h1>
-      <form onSubmit={submit} noValidate className="card mt-6 space-y-4 p-6">
-        <Alert tone="info">On your first login, the backend may take a little longer to start. Please wait while it loads.</Alert>
+    <AuthLayout
+      eyebrow="Welcome back"
+      title="Log in to Banko"
+      description="Sign in to view your accounts and manage your banking activity."
+      panelTitle="A clearer view of your finances starts here."
+      panelDescription="Keep your accounts and everyday banking activity easy to find, all from your Banko dashboard."
+    >
+      <form onSubmit={submit} noValidate className="mt-8 space-y-5">
         {location.state && location.state.message && <Alert tone="success">{location.state.message}</Alert>}
         {notice && <Alert tone="warning">{notice}</Alert>}
+        <FormField label="Email address" id="login-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} disabled={busy} />
+        <FormField label="Password" id="login-password" type="password" autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password} disabled={busy} />
+        {serverError && <Alert tone="error">{serverError}</Alert>}
         {busy && (
           <div role="status" aria-live="polite" className="space-y-2">
             <p className="muted text-sm">Waiting for the backend to respond…</p>
@@ -57,14 +66,18 @@ export default function LoginPage() {
             </div>
           </div>
         )}
-        <FormField label="Email" id="login-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} disabled={busy} />
-        <FormField label="Password" id="login-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password} disabled={busy} />
-        {serverError && <Alert tone="error">{serverError}</Alert>}
-        <Button type="submit" loading={busy} className="w-full">Log in</Button>
+        <Alert tone="info">On your first login, the backend may take a little longer to start. Please wait while it loads.</Alert>
+        <Button type="submit" loading={busy} className="w-full justify-between px-5 py-3">
+          <span>Log in securely</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Button>
       </form>
-      <p className="muted mt-4 text-sm">
-        New to Banko? <Link to="/register" className="font-semibold text-indigo-600 underline dark:text-indigo-400">Register now</Link>
+      <p className="muted mt-6 text-center text-sm">
+        New to Banko?{' '}
+        <Link to="/register" className="font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-300 dark:hover:text-indigo-200">
+          Create an account
+        </Link>
       </p>
-    </div>
+    </AuthLayout>
   );
 }

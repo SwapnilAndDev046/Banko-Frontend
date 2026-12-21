@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import * as authApi from '../../services/authApi';
 import Button from '../../components/ui/Button';
 import FormField from '../../components/ui/FormField';
 import { Alert } from '../../components/ui/States';
+import AuthLayout from '../../components/layout/AuthLayout';
 
 // Customer registration only. SignupRequestDto has no role, and neither does this form.
 export default function RegisterPage() {
@@ -43,9 +45,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="auth-page relative isolate mx-auto max-w-md px-4 py-12 sm:py-16">
-      <h1 className="text-2xl font-bold">Create your Banko account</h1>
-      <form onSubmit={submit} noValidate className="card mt-6 space-y-4 p-6">
+    <AuthLayout
+      eyebrow="Get started"
+      title="Create your Banko account"
+      description="A few details are all you need to get started."
+      panelTitle="Banking basics, all in one place."
+      panelDescription="Create your customer profile, then sign in to keep your accounts and activity together."
+    >
+      <form onSubmit={submit} noValidate className="mt-8 space-y-5">
         {busy && (
           <div role="status" aria-live="polite" className="space-y-2">
             <p className="muted text-sm">Waiting for the backend to respond…</p>
@@ -58,16 +65,19 @@ export default function RegisterPage() {
             </div>
           </div>
         )}
-        <FormField label="Full name" id="reg-name" autoComplete="name" value={form.name} onChange={set('name')} error={errors.name} disabled={busy} />
-        <FormField label="Email" id="reg-email" type="email" autoComplete="email" value={form.email} onChange={set('email')} error={errors.email} disabled={busy} />
-        <FormField label="Phone number" id="reg-phone" type="tel" autoComplete="tel" value={form.phoneNumber} onChange={set('phoneNumber')} error={errors.phoneNumber} disabled={busy} />
-        <FormField label="Password" id="reg-password" type="password" autoComplete="new-password" value={form.password} onChange={set('password')} error={errors.password} hint="At least 8 characters." disabled={busy} />
+        <FormField label="Full name" id="reg-name" autoComplete="name" placeholder="Your full name" value={form.name} onChange={set('name')} error={errors.name} disabled={busy} />
+        <FormField label="Email address" id="reg-email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set('email')} error={errors.email} disabled={busy} />
+        <FormField label="Phone number" id="reg-phone" type="tel" autoComplete="tel" placeholder="+1 555 0100" value={form.phoneNumber} onChange={set('phoneNumber')} error={errors.phoneNumber} disabled={busy} />
+        <FormField label="Password" id="reg-password" type="password" autoComplete="new-password" placeholder="At least 8 characters" value={form.password} onChange={set('password')} error={errors.password} hint="At least 8 characters." disabled={busy} />
         {serverError && <Alert tone="error">{serverError}</Alert>}
-        <Button type="submit" loading={busy} className="w-full">Register Now</Button>
+        <Button type="submit" loading={busy} className="w-full justify-between px-5 py-3">
+          <span>Create account</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Button>
       </form>
-      <p className="muted mt-4 text-sm">
-        Already registered? <Link to="/login" className="font-semibold text-indigo-600 underline dark:text-indigo-400">Log in</Link>
+      <p className="muted mt-6 text-center text-sm">
+        Already registered? <Link to="/login" className="font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-300 dark:hover:text-indigo-200">Log in</Link>
       </p>
-    </div>
+    </AuthLayout>
   );
 }

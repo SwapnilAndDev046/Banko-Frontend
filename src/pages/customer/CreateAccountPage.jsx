@@ -4,6 +4,7 @@ import { useAsync } from '../../hooks/useAsync';
 import * as branchApi from '../../services/branchApi';
 import CreateAccountForm from '../../components/forms/CreateAccountForm';
 import { ErrorState, LoadingState } from '../../components/ui/States';
+import PageHeader from '../../components/ui/PageHeader';
 
 export default function CreateAccountPage() {
   const { refresh } = useAccounts();
@@ -17,7 +18,7 @@ export default function CreateAccountPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Open an account</h1>
+      <PageHeader eyebrow="Get started" title="Open an account" description="Choose a branch and set an initial deposit for your new account." />
       {branches.loading ? <LoadingState label="Loading branches…" />
         : branches.error ? <ErrorState message={branches.error} onRetry={branches.reload} />
         : <CreateAccountForm branches={branches.data || []} onCreated={created} />}

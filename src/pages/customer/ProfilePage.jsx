@@ -5,6 +5,7 @@ import * as customerApi from '../../services/customerApi';
 import Button from '../../components/ui/Button';
 import FormField from '../../components/ui/FormField';
 import { Alert } from '../../components/ui/States';
+import PageHeader from '../../components/ui/PageHeader';
 
 // Values are loaded from the proposed authenticated GET /api/v1/auth/me endpoint.
 // No password field is displayed or stored here.
@@ -77,8 +78,8 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Profile</h1>
-      <form onSubmit={submitPut} noValidate className="card max-w-lg space-y-4 p-6">
+      <PageHeader eyebrow="Personal details" title="Profile" description="Keep the contact details associated with your customer profile up to date." />
+      <form onSubmit={submitPut} noValidate className="card max-w-2xl space-y-5 p-5 sm:p-7">
         <FormField label="Full name" id="profile-name" value={form.name} onChange={set('name')} error={errors.name} disabled={busy} />
         <FormField label="Email" id="profile-email" type="email" value={form.email} onChange={set('email')} error={errors.email} hint="Changing your email will sign you out so you can sign in again." disabled={busy} />
         <FormField label="Phone number" id="profile-phone" type="tel" value={form.phoneNumber} onChange={set('phoneNumber')} error={errors.phoneNumber} disabled={busy} />

@@ -6,6 +6,7 @@ import Button from '../../components/ui/Button';
 import FormField from '../../components/ui/FormField';
 import ConfirmDialog from '../../components/ui/ConfirmDialog';
 import { Alert, ErrorState, LoadingState } from '../../components/ui/States';
+import PageHeader from '../../components/ui/PageHeader';
 
 const BASE_COLUMNS = [
   { key: 'branchName', header: 'Branch name' },
@@ -156,12 +157,15 @@ export default function BranchesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Branches</h1>
+      <PageHeader eyebrow="Management" title="Branches" description="Create and maintain the branches available for customer accounts." />
       {!list.loading && list.data && branches.length > 0 && !supportsIds && <Alert tone="info">Branch creation and listing are available now. Edit and delete controls will appear when the backend includes the branch database <code>id</code> in <code>BranchDto</code>.</Alert>}
       {result && <Alert tone={result.ok ? 'success' : 'error'}>{result.message}</Alert>}
 
-      <form onSubmit={submitCreate} noValidate className="card space-y-4 p-6">
-        <h2 className="text-lg font-bold">Add a branch</h2>
+      <form onSubmit={submitCreate} noValidate className="card space-y-5 p-5 sm:p-7">
+        <div>
+          <h2 className="text-lg font-bold">Add a branch</h2>
+          <p className="muted mt-1 text-sm">Enter the branch details to make it available for new accounts.</p>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {FIELDS.map((field) => (
             <FormField key={field.key} label={field.label} id={field.id} value={form[field.key]} onChange={setCreateField(field.key)} error={errors[field.key]} disabled={busy} />

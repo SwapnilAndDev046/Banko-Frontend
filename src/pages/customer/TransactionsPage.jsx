@@ -7,6 +7,7 @@ import AccountSwitcher from '../../components/banking/AccountSwitcher';
 import TransactionTable, { activityLabel } from '../../components/banking/TransactionTable';
 import FormField from '../../components/ui/FormField';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/States';
+import PageHeader from '../../components/ui/PageHeader';
 
 export default function TransactionsPage() {
   const { accounts, selected, select, loading, error, refresh, version } = useAccounts();
@@ -30,11 +31,14 @@ export default function TransactionsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Transactions</h1>
+      <PageHeader eyebrow="Account activity" title="Transactions" description="Review the recorded activity for one of your accounts." />
       <AccountSwitcher accounts={accounts} selected={selected} onSelect={select} />
       <section className="card">
         <div className="flex flex-wrap items-end justify-between gap-3 p-4">
-          <h2 className="text-lg font-bold">Activity for {selected.accountNumber}</h2>
+          <div>
+            <h2 className="text-base font-bold">Account activity</h2>
+            <p className="muted mt-1 text-xs tabular-nums">{selected.accountNumber}</p>
+          </div>
           <div className="w-40">
             <FormField label="Show" id="activity-filter">
               <select value={filter} onChange={(e) => setFilter(e.target.value)}>

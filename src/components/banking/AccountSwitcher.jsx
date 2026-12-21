@@ -13,17 +13,17 @@ export default function AccountSwitcher({ accounts, selected, onSelect }) {
             role="tab"
             aria-selected={active}
             onClick={() => onSelect(a.accountNumber)}
-            className={`rounded-xl border p-4 text-left transition-colors ${
+            className={`rounded-2xl border p-4 text-left shadow-sm transition duration-150 ${
               active
-                ? 'border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/10'
-                : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600'
+                ? 'border-indigo-500 bg-indigo-50 shadow-indigo-950/5 dark:border-indigo-400 dark:bg-indigo-500/10'
+                : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold tabular-nums">{a.accountNumber}</span>
               <StatusBadge label={a.status} />
             </div>
-            <p className="mt-2 text-xl font-bold tabular-nums">{formatCurrency(a.balance)}</p>
+            <p className="mt-3 text-xl font-extrabold tracking-tight tabular-nums">{formatCurrency(a.balance)}</p>
           </button>
         );
       })}

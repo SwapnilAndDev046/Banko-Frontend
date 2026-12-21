@@ -5,11 +5,11 @@ export default function FormField({ label, id, error, hint, children, ...inputPr
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   const shared = { id, className: 'input', 'aria-invalid': error ? 'true' : 'false', 'aria-describedby': describedBy };
   return (
-    <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium">{label}</label>
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-semibold">{label}</label>
       {children ? cloneElement(children, shared) : <input {...shared} {...inputProps} />}
-      {hint && !error && <p id={`${id}-hint`} className="muted mt-1 text-xs">{hint}</p>}
-      {error && <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {hint && !error && <p id={`${id}-hint`} className="muted text-xs leading-5">{hint}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="text-xs leading-5 text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 }
